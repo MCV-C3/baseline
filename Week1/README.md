@@ -52,15 +52,8 @@ python main.py
   ```
 - Add more parameters via `detector_kwargs` and `codebook_kwargs`.
 
-## Results Table
-Baseline performance from a previous edition, on a **different dataset** (MIT scenes).
-Re-run the baseline on the cats dataset to get your own reference numbers:
-
-| Local Descriptor Model | Accuracy Train  | Accuracy Test |
-|------------------------|-----------------|---------------|
-| SIFT                   | 0.334           | 0.313         |
-| ORB                    | 0.22            | 0.171         |
-| AKAZE                  | 0.2367          | 0.2032        |
+## Results
+Run the baseline on the cats dataset (SIFT, ORB, AKAZE) and use your own numbers as the reference for your experiments.
 
 ## Future Improvements
 - Implement other machine learning models (e.g., SVM) for classification.
