@@ -1,3 +1,4 @@
+import os
 from typing import *
 from torch.utils.data import DataLoader
 from torchvision.datasets import ImageFolder
@@ -137,8 +138,11 @@ if __name__ == "__main__":
                                     F.Resize(size=(224, 224)),
                                 ])
     
-    data_train = ImageFolder("~/data/Master/MIT_split/train", transform=transformation)
-    data_test = ImageFolder("~/data/Master/MIT_split/test", transform=transformation) 
+    # Built with prepare_data.py (see the main README); override with C3_DATA.
+    data_dir = os.environ.get("C3_DATA", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "pets_cats"))
+    data_train = ImageFolder(os.path.join(data_dir, "train"), transform=transformation)
+    data_test = ImageFolder(os.path.join(data_dir, "test"), transform=transformation)
+    num_classes = len(data_train.classes)
 
     train_loader = DataLoader(data_train, batch_size=16, pin_memory=True, shuffle=True, num_workers=8)
     test_loader = DataLoader(data_test, batch_size=1, pin_memory=True, shuffle=False, num_workers=8)
@@ -148,7 +152,7 @@ if __name__ == "__main__":
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
-    model = WraperModel(num_classes=8, feature_extraction=True)#SimpleModel(input_d=C*H*W, hidden_d=300, output_d=8)
+    model = WraperModel(num_classes=num_classes, feature_extraction=True)#SimpleModel(input_d=C*H*W, hidden_d=300, output_d=num_classes)
 
     model = model.to(device)
     criterion = nn.CrossEntropyLoss()

@@ -199,7 +199,10 @@ if __name__ == "__main__":
                                     F.Resize(size=(256, 256)),
                                 ])
     # Example GradCAM usage
-    dummy_input = Image.open("/home/cboned/data/Master/MIT_split/test/highway/art803.jpg")#torch.randn(1, 3, 224, 224)
+    # Any test image works; this one comes from data/pets_cats (see the main README).
+    import glob, os
+    data_dir = os.environ.get("C3_DATA", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "pets_cats"))
+    dummy_input = Image.open(sorted(glob.glob(os.path.join(data_dir, "test", "*", "*.jpg")))[0]).convert("RGB")#torch.randn(1, 3, 224, 224)
     input_image = transformation(dummy_input).unsqueeze(0)
 
 

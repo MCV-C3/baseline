@@ -1,5 +1,5 @@
 ## Project Overview
-This project implements a baseline neural network model using PyTorch for classification tasks. It trains a simple feedforward neural network on the **MIT Indoor Scenes dataset** and visualizes the training progress through metrics like loss and accuracy. The project includes functionality to visualize the computational graph of the model.
+This project implements a baseline neural network model using PyTorch for classification tasks. It trains a simple feedforward neural network on the **Oxford-IIIT Pet dataset (cats only)** and visualizes the training progress through metrics like loss and accuracy. The project includes functionality to visualize the computational graph of the model.
 
 ## Requirements
 - Python 3.8+
@@ -19,18 +19,9 @@ To install the required packages check the cuda version and install the torch ve
 ## Usage
 
 ### Dataset Preparation
-The dataset should follow this structure:
-```
-~/data/Master/MIT_split/
-  ├── train/
-  │   ├── <class_label>/
-  │   │   ├── img1.jpg
-  │   │   ├── img2.jpg
-  ├── test/
-      ├── <class_label>/
-          ├── img1.jpg
-```
-Replace `<class_label>` with appropriate labels (e.g., "bedroom," "office").
+Use the same `data/pets_cats` folder as Week 1, built with `prepare_data.py`
+(see the main `README.md`). `main.py` reads it with `torchvision.datasets.ImageFolder`
+and sets the number of output classes from the folders found.
 
 ### Run the Script
 To execute the baseline model:
@@ -51,7 +42,7 @@ python main.py
 ### Model Customization
 To modify the architecture, adjust the parameters in the `SimpleModel` initialization:
 ```python
-model = SimpleModel(input_d=(C × H × W), hidden_d=300, output_d=8)
+model = SimpleModel(input_d=(C × H × W), hidden_d=300, output_d=num_classes)
 ```
 - `input_d`: Flattened size of input image (C × H × W).
 - `hidden_d`: Number of hidden units in each layer.
