@@ -71,7 +71,7 @@ def train(dataset: List[Tuple[Type[Image.Image], int]],
     return bovw, classifier
 
 
-def Dataset(ImageFolder:str = "data/MIT_split/train") -> List[Tuple[Type[Image.Image], int]]:
+def Dataset(ImageFolder:str = "data/pets_cats/train") -> List[Tuple[Type[Image.Image], int]]:
 
     """
     Expected Structure:
@@ -109,9 +109,10 @@ def Dataset(ImageFolder:str = "data/MIT_split/train") -> List[Tuple[Type[Image.I
 
 
 if __name__ == "__main__":
-     #/home/cboned/data/Master/MIT_split
-    data_train = Dataset(ImageFolder="/home/cboned/data/Master/MIT_split/train")
-    data_test = Dataset(ImageFolder="/home/cboned/data/Master/MIT_split/test") 
+    # Built with prepare_data.py (see the main README); override with C3_DATA.
+    data_dir = os.environ.get("C3_DATA", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "pets_cats"))
+    data_train = Dataset(ImageFolder=os.path.join(data_dir, "train"))
+    data_test = Dataset(ImageFolder=os.path.join(data_dir, "test"))
 
     bovw = BOVW()
     

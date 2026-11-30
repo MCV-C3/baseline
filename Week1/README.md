@@ -25,19 +25,15 @@ pip install numpy opencv-python scikit-learn pillow matplotlib tqdm
 ## Usage
 
 ### Dataset Preparation
-The dataset should follow this structure:
+This year's dataset is the **Oxford-IIIT Pet dataset, cats only** (12 breeds).
+Build it once from the repository root as explained in the main `README.md`
+(`python prepare_data.py`). It creates:
 ```
-data/
-  ├── places_reduced/
-  │   ├── train/
-  │   │   ├── <class_label>/
-  │   │   │   ├── img1.jpg
-  │   │   │   ├── img2.jpg
-  │   ├── test/
-  │       ├── <class_label>/
-  │       │   ├── img1.jpg
+data/pets_cats/
+  ├── train/<Breed>/<image>.jpg
+  └── test/<Breed>/<image>.jpg
 ```
-Replace `<class_label>` with appropriate labels.
+`main.py` reads from `data/pets_cats` (or from the folder in the `C3_DATA` environment variable).
 
 ### Run the Script
 To execute the baseline model:
@@ -56,14 +52,8 @@ python main.py
   ```
 - Add more parameters via `detector_kwargs` and `codebook_kwargs`.
 
-## Results Table
-Below is the baseline performance for different local descriptors:
-
-| Local Descriptor Model | Accuracy Train  | Accuracy Test |
-|------------------------|-----------------|---------------|
-| SIFT                   | 0.334           | 0.313         |
-| ORB                    | 0.22            | 0.171         |
-| AKAZE                  | 0.2367          | 0.2032        |
+## Results
+Run the baseline on the cats dataset (SIFT, ORB, AKAZE) and use your own numbers as the reference for your experiments.
 
 ## Future Improvements
 - Implement other machine learning models (e.g., SVM) for classification.
